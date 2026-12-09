@@ -11,7 +11,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F3D2E'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='28' fill='%233DD39B' text-anchor='middle'%3EJT%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital@1&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#F3F7F4; --surface:#FFFFFF; --line:#C7DDD1; --text:#0F2A21; --muted:#3E5A4F; --heading:#0F3D2E;
@@ -78,6 +78,15 @@ header.nav{position:sticky;top:0;z-index:50;background:rgba(15,61,46,.88);backdr
 .hero-grid{position:relative;display:flex;flex-wrap:wrap;gap:48px;align-items:center}
 .hero-copy{flex:999 1 460px;min-width:0}
 .hero h1{color:#fff;font-size:clamp(42px,6vw,72px);font-weight:700}
+.hero h1 .nest{display:block;margin-top:10px;font-size:.5em;font-weight:400;color:#CFE7DB;letter-spacing:0}
+.hero h1 .nest em{font-style:normal;color:#3DD39B}
+.cc{display:inline-flex;align-items:baseline;gap:.22em;margin-left:.2em;white-space:nowrap}
+.cc-code{font-family:'JetBrains Mono',monospace;font-weight:500;color:#3DD39B;font-size:.88em;letter-spacing:-.02em}
+.cc-code::before{content:"<";opacity:.55}.cc-code::after{content:"/>";opacity:.55}
+.cc-amp{font-family:'Playfair Display',Georgia,serif;font-style:italic;color:#F2C14E;font-size:1.25em;line-height:1}
+.cc-canvas{position:relative;z-index:0;font-family:'Caveat',cursive;font-weight:700;font-size:1.55em;line-height:1;padding:0 .08em}
+.cc-canvas .ink{background:linear-gradient(100deg,#3DD39B 0%,#9BE38A 35%,#F2C14E 65%,#FF8A65 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cc-canvas::after{content:"";position:absolute;left:-2%;right:-4%;bottom:-.12em;height:.32em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M3 13 C40 6 80 15 120 9 S180 7 197 11' stroke='%233DD39B' stroke-width='5' fill='none' stroke-linecap='round' opacity='.85'/%3E%3Cpath d='M10 16 C60 11 110 17 190 13' stroke='%23F2C14E' stroke-width='2.5' fill='none' stroke-linecap='round' opacity='.7'/%3E%3C/svg%3E") no-repeat center/100% 100%;z-index:-1}
 .typed-line{margin:22px 0 0;font-size:clamp(19px,2.2vw,22px);color:var(--hero-text);min-height:2.2em}
 .typed{color:#3DD39B;font-weight:600;border-right:3px solid #3DD39B;padding-right:4px;animation:blink 1s step-end infinite}
 @keyframes blink{50%{border-color:transparent}}
@@ -230,6 +239,24 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:40px 24px 48p
 
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
 .reveal.in{opacity:1;transform:none}
+
+
+[data-theme="dark"]{--bg:#0E1513;--surface:#141D1A;--line:#22302B;--text:#DCE6E1;--muted:#93A79D;--heading:#ECF3EF;--accent:#4CC797;--accent-2:#4CC797;--chip:#18231F;--chip-text:#B8D3C6;--hero:#0B110F;--hero-text:#B9CCC3;--shadow:none;--bg-alt:#111A17;--grid:rgba(76,199,151,.035)}
+[data-theme="dark"] .card,[data-theme="dark"] .step,[data-theme="dark"] .badge{box-shadow:none;border:1px solid var(--line)}
+[data-theme="dark"] .card:hover{transform:none}
+[data-theme="dark"] .hero::before{opacity:.35}
+[data-theme="dark"] header.nav{background:rgba(11,17,15,.92);border-bottom:1px solid #1C2723}
+[data-theme="dark"] .term{box-shadow:none;border-color:#22302B;background:#080D0B}
+[data-theme="dark"] .term-bar{background:#0E1513}
+[data-theme="dark"] .proj-visual{background:#111A17;border:1px solid #22302B;box-shadow:none}
+[data-theme="dark"] .mock-browser,[data-theme="dark"] .mock-phone{box-shadow:none}
+[data-theme="dark"] .contact{background:#111A17;border:1px solid #22302B}
+[data-theme="dark"] .status i{animation:none;box-shadow:none}
+[data-theme="dark"] .btn-primary{background:#4CC797}
+[data-theme="dark"] .btn:hover{transform:none;filter:brightness(1.08)}
+[data-theme="dark"] .proj-ic,[data-theme="dark"] .badge-tag{background:#18231F}
+[data-theme="dark"] .top{box-shadow:none}
+[data-theme="dark"] .timeline .tl-item::before{background:var(--bg)}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .reveal{opacity:1;transform:none;transition:none}
@@ -265,8 +292,8 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:40px 24px 48p
 <section class="hero" id="top">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="eyebrow">Software Engineer · Nairobi, Kenya</p>
-      <h1>Hi, I'm James Theuri.</h1>
+      <p class="eyebrow">Software Engineer</p>
+      <h1>Hi, I'm James Theuri.<span class="nest">Welcome to <span class="cc"><span class="cc-code">Code</span><span class="cc-amp">&amp;</span><span class="cc-canvas"><span class="ink">Canvas</span></span></span></span></h1>
       <p class="typed-line">I build <span class="typed" id="typed">web systems</span></p>
             <div class="hero-ctas">
         <a class="btn btn-primary" href="#work">See my work</a>
@@ -282,7 +309,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:40px 24px 48p
         <div class="term-in"><span class="p">james@portfolio:~$</span><label for="term-input" style="position:absolute;left:-9999px">Type a command</label><input id="term-input" autocomplete="off" spellcheck="false" placeholder="type 'help'"></div>
       </div>
       <div class="term-hint" aria-label="Quick commands">
-        <button data-cmd="whoami">whoami</button><button data-cmd="skills">skills</button><button data-cmd="projects">projects</button><button data-cmd="certs">certs</button><button data-cmd="contact">contact</button><button data-cmd="clear">clear</button>
+        <button data-cmd="whoami">whoami</button><button data-cmd="skills">skills</button><button data-cmd="projects">projects</button><button data-cmd="certs">certs</button><button data-cmd="hobbies">hobbies</button><button data-cmd="contact">contact</button><button data-cmd="clear">clear</button>
       </div>
     </div>
   </div>
@@ -297,6 +324,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:40px 24px 48p
       <div>
         <p>I'm a software engineer who enjoys taking ideas all the way to production. I hold a BSc in Software Engineering from the University of Eastern Africa, Baraton, and in 2025 I interned at the ICT Authority through the Presidential Digital Talent Programme (Cohort IX), working alongside innovators to turn their ideas into working products.</p>
         <p>Since August 2026 I've worked as a developer, building features, testing projects thoroughly and handling their deployment, so what ships is reliable. I also have a networking background, with CCNA and HCIA-Datacom training.</p>
+        <p>Away from the keyboard, I'm drawn to art. It trains me to notice colour, balance and the small details most people miss, and I carry that into my work: clean interfaces, thoughtful structure, and software that feels as good to use as it is to build.</p>
       </div>
     </div>
 
@@ -461,7 +489,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:40px 24px 48p
     try { localStorage.setItem('jt-theme', t); } catch(e){}
   }
   var saved = null; try { saved = localStorage.getItem('jt-theme'); } catch(e){}
-  setTheme(saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+  setTheme(saved || 'dark');
   themeBtn.addEventListener('click', function(){ setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'); });
 
     var menu = document.getElementById('menu'), links = document.getElementById('links');
@@ -547,6 +575,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:40px 24px 48p
       '<span class="c">experience</span> where I have worked',
       '<span class="c">certs</span>      certifications',
       '<span class="c">education</span>  my degree',
+      '<span class="c">hobbies</span>    what I do for fun',
       '<span class="c">contact</span>    how to reach me',
       '<span class="c">github</span>     open my GitHub',
       '<span class="c">linkedin</span>   open my LinkedIn',
@@ -554,6 +583,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:40px 24px 48p
       '<span class="c">clear</span>      clear the screen'
     ]; },
     whoami: function(){ return ['James Theuri, software engineer based in Nairobi, Kenya.','I build, test and deploy web systems, with a networking background.']; },
+    hobbies: function(){ return ['When I\'m not coding: art \ud83c\udfa8','It keeps me creative, and that eye for design shows up in what I build.','Welcome to Code & Canvas.']; },
     skills: function(){ return ['backend   : Node.js, Django, Python, REST APIs, Google APIs','frontend  : HTML, CSS, JavaScript','databases : PostgreSQL, MySQL','network   : CCNA (1-3), HCIA-Datacom','practice  : testing, deployment']; },
     projects: function(){ return ['[1] Email Admin System   Node.js · Google APIs · PostgreSQL','[2] Virtual ID System    Django · MySQL · QR codes','<span class="m">Both are internal systems, deployed to a test server and in testing.</span>']; },
     experience: function(){ return ['2026 →  Software Developer (full-time)','2025    Software Engineering Intern, ICT Authority','        Presidential Digital Talent Programme, Cohort IX']; },

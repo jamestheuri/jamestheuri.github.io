@@ -17,4 +17,4 @@ My personal developer portfolio, live at **[jamestheuri.github.io](https://james
 
 ## 👤 Author
 
-**James Theuri** · [LinkedIn](https://www.linkedin.com/in/jamestheuri/) · [jamestheuri608@gmail.com](mailto:jamestheuri608@gmail.com)
+**James Theuri** · [Portfolio](https://jamestheuri.github.io) · [LinkedIn](https://www.linkedin.com/in/jamestheuri/)

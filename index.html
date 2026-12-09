@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>James Theuri | Software Engineer</title>
+<meta name="description" content="James Theuri, software engineer in Nairobi, Kenya. Building, testing and deploying web systems with Node.js, Django, PostgreSQL and MySQL. CCNA and HCIA-Datacom certified.">
+<meta name="theme-color" content="#0F3D2E">
+<meta name="author" content="James Wachira Theuri">
+<meta name="copyright" content="© 2026 James Wachira Theuri. All rights reserved.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F3D2E'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='28' fill='%233DD39B' text-anchor='middle'%3EJT%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F3F7F4; --surface:#FFFFFF; --line:#D5E6DD; --text:#0F2A21; --muted:#3E5A4F; --heading:#0F3D2E;
+  --accent:#1A6B4E; --accent-2:#3DD39B; --chip:#E6F3EC; --chip-text:#1A5641;
+  --hero:#0F3D2E; --hero-text:#CFE7DB; --shadow:0 10px 30px rgba(15,61,46,.08);
+}
+[data-theme="dark"]{
+  --bg:#0B1F18; --surface:#11291F; --line:#1F4536; --text:#E2F1EA; --muted:#A3C2B5; --heading:#EAF7F0;
+  --accent:#3DD39B; --accent-2:#3DD39B; --chip:#173A2D; --chip-text:#B9E8D3;
+  --hero:#081812; --hero-text:#BFDCCF; --shadow:0 10px 30px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.6;transition:background .3s,color .3s}
+a{color:var(--accent)}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;color:var(--heading);line-height:1.15;margin:0}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+section{padding:88px 0 24px}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-2);margin:0 0 12px}
+.section-title{font-size:clamp(32px,4vw,42px);margin-bottom:36px}
+.section-title span{color:var(--accent-2)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);transition:transform .25s,border-color .25s,background .3s}
+.card:hover{transform:translateY(-4px);border-color:var(--accent-2)}
+.chip{display:inline-block;background:var(--chip);color:var(--chip-text);font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:16px;text-decoration:none;padding:13px 24px;border-radius:999px;border:1.5px solid transparent;cursor:pointer;font-family:inherit;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:#3DD39B;color:#0F3D2E}
+.btn-ghost{border-color:#5E8F7C;color:#EAF5EF;background:transparent}
+:focus-visible{outline:3px solid #3DD39B;outline-offset:3px}
+
+header.nav{position:sticky;top:0;z-index:50;background:rgba(15,61,46,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(61,211,155,.15)}
+[data-theme="dark"] header.nav{background:rgba(8,24,18,.88)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;color:#EAF5EF;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo b{display:inline-flex;width:34px;height:34px;border-radius:9px;background:#3DD39B;color:#0F3D2E;align-items:center;justify-content:center;font-size:15px}
+.logo .lt span{color:#3DD39B}
+.links{display:flex;align-items:center;gap:4px}
+.links a{color:#CFE7DB;text-decoration:none;font-size:15px;padding:10px 12px;border-radius:8px;position:relative}
+.links a.active,.links a:hover{color:#fff}
+.links a.active::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:2px;background:#3DD39B;border-radius:2px}
+.icon-btn{width:44px;height:44px;border-radius:10px;border:1px solid rgba(207,231,219,.25);background:transparent;color:#EAF5EF;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.icon-btn:hover{background:rgba(255,255,255,.08)}
+.menu-btn{display:none}
+@media (max-width:860px){
+  .menu-btn{display:inline-flex}
+  .links{position:absolute;top:68px;left:0;right:0;flex-direction:column;align-items:stretch;background:#0F3D2E;padding:8px 16px 16px;gap:0;display:none;border-bottom:1px solid rgba(61,211,155,.2)}
+  .links.open{display:flex}
+  .links a{padding:14px 8px}
+  .links a.active::after{display:none}
+}
+
+.hero{background:var(--hero);color:var(--hero-text);padding:72px 0 96px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(61,211,155,.18) 1.4px,transparent 1.4px);background-size:28px 28px;mask-image:linear-gradient(90deg,transparent,#000 60%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 60%)}
+.hero-grid{position:relative;display:flex;flex-wrap:wrap;gap:48px;align-items:center}
+.hero-copy{flex:999 1 460px;min-width:0}
+.hero h1{color:#fff;font-size:clamp(42px,6vw,72px);font-weight:700}
+.typed-line{margin:22px 0 0;font-size:clamp(19px,2.2vw,22px);color:var(--hero-text);min-height:2.2em}
+.typed{color:#3DD39B;font-weight:600;border-right:3px solid #3DD39B;padding-right:4px;animation:blink 1s step-end infinite}
+@keyframes blink{50%{border-color:transparent}}
+.hero p.lead{margin:12px 0 0;font-size:18px;max-width:560px}
+.hero-ctas{margin-top:32px;display:flex;flex-wrap:wrap;gap:12px}
+.status{display:inline-flex;align-items:center;gap:10px;font-size:14px;margin-top:28px;color:#CFE7DB}
+.status i{width:10px;height:10px;border-radius:50%;background:#3DD39B;box-shadow:0 0 0 0 rgba(61,211,155,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(61,211,155,0)}100%{box-shadow:0 0 0 0 rgba(61,211,155,0)}}
+
+.term{flex:1 1 380px;min-width:0;background:#06140F;border:1px solid rgba(61,211,155,.3);border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.35);font-family:'JetBrains Mono',ui-monospace,monospace;font-size:14px;overflow:hidden}
+.term-bar{display:flex;align-items:center;gap:8px;padding:12px 14px;background:#0C2219;border-bottom:1px solid rgba(61,211,155,.18)}
+.term-bar i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.term-bar span{margin-left:8px;color:#8FB8A6;font-size:13px}
+.term-body{height:320px;overflow-y:auto;padding:14px 16px;color:#CFE7DB;cursor:text}
+.term-body .ln{white-space:pre-wrap;word-break:break-word;margin:0 0 4px}
+.term-body .p{color:#3DD39B}
+.term-body .c{color:#7FD8FF}
+.term-body .m{color:#8FB8A6}
+.term-in{display:flex;gap:8px;align-items:center}
+.term-in input{flex:1;min-width:0;background:transparent;border:0;color:#EAF5EF;font:inherit;outline:none;caret-color:#3DD39B}
+.term-hint{padding:10px 16px;border-top:1px solid rgba(61,211,155,.15);display:flex;flex-wrap:wrap;gap:6px}
+.term-hint button{font:inherit;font-size:12px;background:#0F2A20;color:#B9E8D3;border:1px solid rgba(61,211,155,.25);border-radius:6px;padding:5px 9px;cursor:pointer}
+.term-hint button:hover{background:#173A2D}
+
+.about{display:flex;flex-wrap:wrap;gap:48px}
+.about h2{flex:1 1 240px}
+.about div{flex:999 1 520px;min-width:0;font-size:18px;color:var(--muted)}
+.about p{margin:0 0 16px}
+.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:40px}
+.pillars .card{padding:28px}
+.pillars h3{font-size:22px;margin:14px 0 6px}
+.pillars p{margin:0;color:var(--muted)}
+.skills{margin-top:40px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.tab{font:inherit;font-size:15px;font-weight:600;padding:10px 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer;transition:all .2s}
+.tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+[data-theme="dark"] .tab[aria-selected="true"]{color:#0B1F18}
+.skill-grid{display:flex;flex-wrap:wrap;gap:10px;min-height:52px}
+.skill{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:12px;background:var(--surface);border:1px solid var(--line);font-weight:600;font-size:15px;animation:pop .35s ease both}
+.skill i{width:8px;height:8px;border-radius:50%;background:var(--accent-2)}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
+
+.timeline{position:relative;padding-left:32px}
+.timeline::before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--accent-2),var(--line))}
+.tl-item{position:relative;margin-bottom:22px}
+.tl-item::before{content:"";position:absolute;left:-29px;top:30px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--accent-2)}
+.tl-item .card{padding:28px 32px}
+.tl-date{font-size:14px;font-weight:600;color:var(--accent);margin:0 0 6px}
+.tl-item h3{font-size:24px}
+.tl-org{margin:4px 0 12px;color:var(--muted)}
+.tl-item p.d{margin:0;color:var(--muted)}
+.now{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#0F3D2E;background:#3DD39B;padding:3px 10px;border-radius:999px;margin-left:10px;vertical-align:middle}
+
+.certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.cert{padding:24px;display:flex;flex-direction:column;gap:6px}
+.cert h3{font-size:18px;line-height:1.3;margin-top:10px}
+.cert .org{color:var(--muted);margin:0;font-size:15px}
+.cert .dt{color:var(--accent);font-weight:600;font-size:14px;margin:0}
+
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px}
+.proj{padding:28px;display:flex;flex-direction:column}
+.proj-ic{width:56px;height:56px;border-radius:14px;background:#0F3D2E;display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.proj h3{font-size:22px;margin-bottom:8px}
+.proj p{margin:0 0 16px;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.expand{margin-top:18px;align-self:flex-start;font:inherit;font-weight:600;font-size:15px;background:none;border:0;color:var(--accent);cursor:pointer;padding:10px 0;display:inline-flex;align-items:center;gap:6px}
+.expand svg{transition:transform .25s}
+.expand[aria-expanded="true"] svg{transform:rotate(180deg)}
+.flow{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.flow.open{grid-template-rows:1fr}
+.flow>div{overflow:hidden}
+.arch{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:16px;margin-top:8px;border-radius:12px;background:var(--chip);border:1px dashed var(--line)}
+.node{background:var(--surface);border:1.5px solid var(--accent-2);border-radius:10px;padding:8px 12px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--text)}
+.node small{display:block;color:var(--muted);font-family:Inter,sans-serif;font-size:11px}
+.arrow{color:var(--accent);font-weight:700}
+.arrow.flowing{animation:nudge 1.2s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(3px)}}
+.arch-note{margin:10px 0 0;font-size:14px;color:var(--muted)}
+
+.contact{background:#0F3D2E;border-radius:24px;padding:56px 40px;display:flex;flex-wrap:wrap;gap:32px;align-items:center;justify-content:space-between;color:#CFE7DB;position:relative;overflow:hidden}
+[data-theme="dark"] .contact{background:#081812;border:1px solid #1F4536}
+.contact h2{color:#fff;font-size:clamp(30px,4vw,40px);margin-bottom:10px}
+.contact .cta{display:flex;flex-direction:column;gap:12px;flex:1 1 280px}
+.contact .row{display:flex;gap:12px}
+.contact .row a{flex:1;justify-content:center}
+.copy{justify-content:center}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:40px 24px 48px}
+
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:#0F3D2E;color:#EAF5EF;padding:12px 20px;border-radius:999px;font-weight:600;opacity:0;pointer-events:none;transition:all .3s;z-index:60;border:1px solid #3DD39B}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.top{position:fixed;right:20px;bottom:20px;width:48px;height:48px;border-radius:50%;border:0;background:#3DD39B;color:#0F3D2E;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.2);opacity:0;pointer-events:none;transition:opacity .3s;z-index:40;display:flex;align-items:center;justify-content:center}
+.top.show{opacity:1;pointer-events:auto}
+.progress{position:fixed;top:0;left:0;height:3px;background:#3DD39B;width:0;z-index:70}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .typed,.status i,.arrow.flowing,.skill{animation:none}
+  .card:hover,.btn:hover{transform:none}
+}
+</style>
+</head>
+<body data-author="James Wachira Theuri">
+<div class="progress" id="progress"></div>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#top"><b>JT</b><span class="lt">james<span>.</span>theuri</span></a>
+    <div style="display:flex;align-items:center;gap:8px">
+      <nav class="links" id="links" aria-label="Main">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#certifications">Certifications</a>
+        <a href="#work">Work</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="icon-btn" id="theme" aria-label="Switch to dark mode" title="Toggle theme">
+        <svg id="theme-ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+      </button>
+      <button class="icon-btn menu-btn" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="links">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">Software Engineer · Nairobi, Kenya</p>
+      <h1>Hi, I'm James Theuri.</h1>
+      <p class="typed-line">I build <span class="typed" id="typed">web systems</span></p>
+      <p class="lead">From early prototypes with innovators to production releases: I build, test and deploy software that people rely on.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="#work">See my work</a>
+        <a class="btn btn-ghost" href="#contact">Contact me</a>
+      </div>
+      <div class="status"><i></i>Currently building and testing internal systems</div>
+    </div>
+
+    <div class="term" role="region" aria-label="Interactive terminal">
+      <div class="term-bar"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i><span>james@portfolio: ~</span></div>
+      <div class="term-body" id="term-body">
+        <div id="term-out"></div>
+        <div class="term-in"><span class="p">james@portfolio:~$</span><label for="term-input" style="position:absolute;left:-9999px">Type a command</label><input id="term-input" autocomplete="off" spellcheck="false" placeholder="type 'help'"></div>
+      </div>
+      <div class="term-hint" aria-label="Quick commands">
+        <button data-cmd="whoami">whoami</button><button data-cmd="skills">skills</button><button data-cmd="projects">projects</button><button data-cmd="certs">certs</button><button data-cmd="contact">contact</button><button data-cmd="clear">clear</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main>
+<section id="about">
+  <div class="wrap">
+    <div class="about reveal">
+      <h2 class="section-title">About me<span>.</span></h2>
+      <div>
+        <p>I'm a software engineer who enjoys taking ideas all the way to production. I hold a BSc in Software Engineering from the University of Eastern Africa, Baraton, and in 2025 I interned at the ICT Authority through the Presidential Digital Talent Programme (Cohort IX), working alongside innovators to turn their ideas into working products.</p>
+        <p>Since August 2026 I've worked as a developer, building features, testing projects thoroughly and handling their deployment, so what ships is reliable. I also have a networking background, with CCNA and HCIA-Datacom training.</p>
+      </div>
+    </div>
+
+    <div class="pillars">
+      <div class="card reveal"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#1A6B4E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke:var(--accent)"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg><h3>Build</h3><p>Developing features and applications from idea to working code.</p></div>
+      <div class="card reveal"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke:var(--accent)"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg><h3>Test</h3><p>Testing projects carefully so bugs are caught before users see them.</p></div>
+      <div class="card reveal"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke:var(--accent)"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1z"></path><path d="M12 15l-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 0 1-4 2z"></path><path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0"></path><path d="M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"></path></svg><h3>Deploy</h3><p>Shipping projects to servers and keeping releases smooth.</p></div>
+    </div>
+
+    <div class="skills reveal">
+      <h3 style="font-size:22px;margin-bottom:16px">Tech I work with</h3>
+      <div class="tabs" role="tablist" aria-label="Skill categories" id="tabs">
+        <button class="tab" role="tab" aria-selected="true" data-cat="all">All</button>
+        <button class="tab" role="tab" aria-selected="false" data-cat="backend">Backend</button>
+        <button class="tab" role="tab" aria-selected="false" data-cat="frontend">Frontend</button>
+        <button class="tab" role="tab" aria-selected="false" data-cat="data">Databases</button>
+        <button class="tab" role="tab" aria-selected="false" data-cat="net">Networking</button>
+      </div>
+      <div class="skill-grid" id="skill-grid" role="tabpanel" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <h2 class="section-title reveal">Experience<span>.</span></h2>
+    <div class="timeline">
+      <div class="tl-item reveal"><div class="card">
+        <p class="tl-date">Aug 2026 to Present <span class="now">NOW</span></p>
+        <h3>Software Developer</h3>
+        <p class="tl-org">Full-time</p>
+        <p class="d">Building and shipping two internal systems: an email administration system that uses Google APIs (Node.js, PostgreSQL), and a QR-code virtual ID system (Django, MySQL). Both are deployed to a test server and currently in testing.</p>
+      </div></div>
+      <div class="tl-item reveal"><div class="card">
+        <p class="tl-date">Jan 2025 to Dec 2025</p>
+        <h3>Software Engineering Intern</h3>
+        <p class="tl-org">ICT Authority, Kenya · Presidential Digital Talent Programme, Cohort IX</p>
+        <p class="d">Worked with innovators, supporting them as they developed and refined their ideas into working solutions. Completed CCNA 1, 2 and 3 through the Cisco Networking Academy during the programme.</p>
+      </div></div>
+      <div class="tl-item reveal"><div class="card">
+        <p class="tl-date">2017 to 2023</p>
+        <h3>BSc Software Engineering</h3>
+        <p class="tl-org">University of Eastern Africa, Baraton</p>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section id="certifications">
+  <div class="wrap">
+    <h2 class="section-title reveal">Certifications<span>.</span></h2>
+    <div class="certs">
+      <div class="card cert reveal"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke:var(--accent)"><circle cx="12" cy="9" r="6"></circle><path d="M8.5 14 7 22l5-3 5 3-1.5-8"></path></svg><h3>CCNA: Introduction to Networks</h3><p class="org">Cisco Networking Academy</p><p class="dt">Jul 2025</p></div>
+      <div class="card cert reveal"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke:var(--accent)"><circle cx="12" cy="9" r="6"></circle><path d="M8.5 14 7 22l5-3 5 3-1.5-8"></path></svg><h3>CCNA: Switching, Routing, and Wireless Essentials</h3><p class="org">Cisco Networking Academy</p><p class="dt">Jul 2025</p></div>
+      <div class="card cert reveal"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke:var(--accent)"><circle cx="12" cy="9" r="6"></circle><path d="M8.5 14 7 22l5-3 5 3-1.5-8"></path></svg><h3>HCIA-Datacom</h3><p class="org">Huawei</p><p class="dt">Aug 2025</p></div>
+      <div class="card cert reveal"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke:var(--accent)"><circle cx="12" cy="9" r="6"></circle><path d="M8.5 14 7 22l5-3 5 3-1.5-8"></path></svg><h3>CCNA: Enterprise Networking, Security, and Automation</h3><p class="org">Cisco Networking Academy</p><p class="dt">Oct 2025</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <h2 class="section-title reveal" style="margin-bottom:10px">Selected work<span>.</span></h2>
+    <p class="reveal" style="margin:0 0 36px;color:var(--muted);max-width:640px">Both are internal systems, so they aren't shown publicly. Open "How it works" to see how each one is put together.</p>
+    <div class="proj-grid">
+      <article class="card proj reveal">
+        <div class="proj-ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#3DD39B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="M22 6l-10 7L2 6"></path></svg></div>
+        <h3>Email Admin System</h3>
+        <p>An admin system that lets an organisation manage its email accounts in one place. It uses Google APIs to create accounts, reset passwords and handle everything else email admins need.</p>
+        <div class="tags"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">Node.js</span><span class="chip">REST APIs</span><span class="chip">Google APIs</span><span class="chip">PostgreSQL</span></div>
+        <button class="expand" aria-expanded="false" aria-controls="flow1">How it works <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+        <div class="flow" id="flow1"><div>
+          <div class="arch">
+            <span class="node">Admin UI<small>HTML + CSS</small></span><span class="arrow" aria-hidden="true">→</span>
+            <span class="node">REST API<small>Node.js</small></span><span class="arrow" aria-hidden="true">→</span>
+            <span class="node">Google APIs<small>accounts, passwords</small></span>
+            <span class="node" style="margin-left:auto">PostgreSQL<small>records &amp; logs</small></span>
+          </div>
+          <p class="arch-note">The admin works in a simple web interface. Each action goes through a Node.js API, which calls Google's APIs to create accounts or reset passwords, and keeps records in PostgreSQL.</p>
+        </div></div>
+      </article>
+
+      <article class="card proj reveal">
+        <div class="proj-ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#3DD39B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect><path d="M14 14h3v3h-3z"></path><path d="M21 14v7h-4"></path></svg></div>
+        <h3>Virtual ID System</h3>
+        <p>A digital ID system that replaces physical cards: each person gets a virtual ID with a QR code that can be scanned to verify who they are.</p>
+        <div class="tags"><span class="chip">Django</span><span class="chip">Python</span><span class="chip">MySQL</span><span class="chip">QR codes</span></div>
+        <button class="expand" aria-expanded="false" aria-controls="flow2">How it works <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+        <div class="flow" id="flow2"><div>
+          <div class="arch">
+            <span class="node">Virtual ID<small>QR code</small></span><span class="arrow" aria-hidden="true">→</span>
+            <span class="node">Scanner<small>phone camera</small></span><span class="arrow" aria-hidden="true">→</span>
+            <span class="node">Django app<small>verification</small></span><span class="arrow" aria-hidden="true">→</span>
+            <span class="node">MySQL<small>ID records</small></span>
+          </div>
+          <p class="arch-note">Each person's ID carries a QR code. Scanning it sends the code to the Django app, which looks up the record in MySQL and confirms who the person is.</p>
+        </div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="contact reveal">
+      <div style="flex:999 1 420px;min-width:0">
+        <h2>Let's work together</h2>
+        <p style="margin:0;font-size:18px">Have a project or an opportunity? I'd love to hear about it.</p>
+      </div>
+      <div class="cta">
+        <a class="btn btn-primary" style="justify-content:center" href="mailto:jamestheuri608@gmail.com">jamestheuri608@gmail.com</a>
+        <button class="btn btn-ghost copy" id="copy" type="button">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>Copy email
+        </button>
+        <div class="row">
+          <a class="btn btn-ghost" href="https://github.com/jamestheuri" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/jamestheuri/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>© <span id="yr">2026</span> James Theuri · Built by hand and hosted on GitHub Pages</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="top" id="top-btn" aria-label="Back to top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"></polyline></svg></button>
+
+<script>
+(function(){
+  console.log('%c James Theuri %c Designed & built by James Wachira Theuri · github.com/jamestheuri ','background:#3DD39B;color:#0F3D2E;font-weight:700;padding:4px 8px;border-radius:4px 0 0 4px','background:#0F3D2E;color:#EAF5EF;padding:4px 8px;border-radius:0 4px 4px 0');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var EMAIL = 'jamestheuri608@gmail.com';
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+    var root = document.documentElement, themeBtn = document.getElementById('theme'), ic = document.getElementById('theme-ic');
+  var moon = '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>';
+  var sun = '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>';
+  function setTheme(t){
+    if (t === 'dark') root.setAttribute('data-theme','dark'); else root.removeAttribute('data-theme');
+    ic.innerHTML = t === 'dark' ? sun : moon;
+    themeBtn.setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+    try { localStorage.setItem('jt-theme', t); } catch(e){}
+  }
+  var saved = null; try { saved = localStorage.getItem('jt-theme'); } catch(e){}
+  setTheme(saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+  themeBtn.addEventListener('click', function(){ setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'); });
+
+    var menu = document.getElementById('menu'), links = document.getElementById('links');
+  menu.addEventListener('click', function(){
+    var open = links.classList.toggle('open');
+    menu.setAttribute('aria-expanded', open); menu.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+  links.addEventListener('click', function(e){ if (e.target.tagName === 'A'){ links.classList.remove('open'); menu.setAttribute('aria-expanded','false'); } });
+
+    var words = ['web systems','REST APIs','Django apps','reliable deployments','secure networks','tools people rely on'];
+  var el = document.getElementById('typed');
+  if (!reduce){
+    var wi = 0, ci = words[0].length, del = true;
+    (function tick(){
+      var w = words[wi];
+      if (del){ ci--; if (ci <= 0){ del = false; wi = (wi + 1) % words.length; } }
+      else { ci++; if (ci >= words[wi].length){ del = true; el.textContent = words[wi]; return setTimeout(tick, 1800); } }
+      el.textContent = words[wi].slice(0, Math.max(ci,0)) || '​';
+      setTimeout(tick, del ? 45 : 85);
+    })();
+  }
+
+    var skills = [
+    ['Node.js','backend'],['Django','backend'],['Python','backend'],['REST APIs','backend'],['Google APIs','backend'],
+    ['HTML','frontend'],['CSS','frontend'],['JavaScript','frontend'],
+    ['PostgreSQL','data'],['MySQL','data'],
+    ['Routing & Switching','net'],['Wireless','net'],['Network Security','net'],['Network Automation','net'],['Huawei Datacom','net'],
+    ['Software Testing','backend'],['Deployment','backend']
+  ];
+  var grid = document.getElementById('skill-grid');
+  function renderSkills(cat){
+    grid.innerHTML = '';
+    skills.filter(function(s){ return cat === 'all' || s[1] === cat; }).forEach(function(s, i){
+      var d = document.createElement('span'); d.className = 'skill'; d.style.animationDelay = (i * 35) + 'ms';
+      d.innerHTML = '<i></i>' + s[0]; grid.appendChild(d);
+    });
+  }
+  renderSkills('all');
+  document.getElementById('tabs').addEventListener('click', function(e){
+    var b = e.target.closest('.tab'); if (!b) return;
+    this.querySelectorAll('.tab').forEach(function(t){ t.setAttribute('aria-selected', t === b); });
+    renderSkills(b.dataset.cat);
+  });
+
+    document.querySelectorAll('.expand').forEach(function(b){
+    b.addEventListener('click', function(){
+      var open = b.getAttribute('aria-expanded') !== 'true';
+      b.setAttribute('aria-expanded', open);
+      var f = document.getElementById(b.getAttribute('aria-controls'));
+      f.classList.toggle('open', open);
+      f.querySelectorAll('.arrow').forEach(function(a){ a.classList.toggle('flowing', open && !reduce); });
+    });
+  });
+
+    var toast = document.getElementById('toast'), tt;
+  function showToast(msg){ toast.textContent = msg; toast.classList.add('show'); clearTimeout(tt); tt = setTimeout(function(){ toast.classList.remove('show'); }, 2200); }
+  function copyEmail(){
+    function ok(){ showToast('Email copied to clipboard'); }
+    if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(EMAIL).then(ok, function(){ showToast(EMAIL); }); }
+    else { showToast(EMAIL); }
+  }
+  document.getElementById('copy').addEventListener('click', copyEmail);
+
+    var prog = document.getElementById('progress'), topBtn = document.getElementById('top-btn');
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.links a'));
+  var sections = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function onScroll(){
+    var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+    prog.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+    topBtn.classList.toggle('show', h.scrollTop > 600);
+    var cur = -1;
+    sections.forEach(function(s, i){ if (s && s.getBoundingClientRect().top < 140) cur = i; });
+    navLinks.forEach(function(a, i){ a.classList.toggle('active', i === cur); });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  topBtn.addEventListener('click', function(){ window.scrollTo({top:0, behavior: reduce ? 'auto' : 'smooth'}); });
+
+    var rv = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !reduce){
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); }, {threshold:.12});
+    rv.forEach(function(r){ io.observe(r); });
+  } else { rv.forEach(function(r){ r.classList.add('in'); }); }
+
+    var out = document.getElementById('term-out'), input = document.getElementById('term-input'), body = document.getElementById('term-body');
+  var hist = [], hi = 0;
+  function esc(s){ return s.replace(/[&<>]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]; }); }
+  function line(html, cls){ var d = document.createElement('div'); d.className = 'ln' + (cls ? ' ' + cls : ''); d.innerHTML = html; out.appendChild(d); body.scrollTop = body.scrollHeight; }
+  var cmds = {
+    help: function(){ return [
+      '<span class="c">whoami</span>     who I am',
+      '<span class="c">skills</span>     what I work with',
+      '<span class="c">projects</span>   what I am building',
+      '<span class="c">experience</span> where I have worked',
+      '<span class="c">certs</span>      certifications',
+      '<span class="c">education</span>  my degree',
+      '<span class="c">contact</span>    how to reach me',
+      '<span class="c">github</span>     open my GitHub',
+      '<span class="c">linkedin</span>   open my LinkedIn',
+      '<span class="c">theme</span>      toggle light/dark',
+      '<span class="c">clear</span>      clear the screen'
+    ]; },
+    whoami: function(){ return ['James Theuri, software engineer based in Nairobi, Kenya.','I build, test and deploy web systems, with a networking background.']; },
+    skills: function(){ return ['backend   : Node.js, Django, Python, REST APIs, Google APIs','frontend  : HTML, CSS, JavaScript','databases : PostgreSQL, MySQL','network   : CCNA (1-3), HCIA-Datacom','practice  : testing, deployment']; },
+    projects: function(){ return ['[1] Email Admin System   Node.js · Google APIs · PostgreSQL','[2] Virtual ID System    Django · MySQL · QR codes','<span class="m">Both are internal systems, deployed to a test server and in testing.</span>']; },
+    experience: function(){ return ['2026 →  Software Developer (full-time)','2025    Software Engineering Intern, ICT Authority','        Presidential Digital Talent Programme, Cohort IX']; },
+    certs: function(){ return ['✔ CCNA: Introduction to Networks            Jul 2025','✔ CCNA: Switching, Routing & Wireless        Jul 2025','✔ HCIA-Datacom (Huawei)                     Aug 2025','✔ CCNA: Enterprise Networking & Automation   Oct 2025']; },
+    education: function(){ return ['BSc Software Engineering, University of Eastern Africa, Baraton (2017 to 2023)']; },
+    contact: function(){ return ['email    : <a href="mailto:' + EMAIL + '" style="color:#7FD8FF">' + EMAIL + '</a>','github   : <a href="https://github.com/jamestheuri" target="_blank" rel="noopener" style="color:#7FD8FF">github.com/jamestheuri</a>','linkedin : <a href="https://www.linkedin.com/in/jamestheuri/" target="_blank" rel="noopener" style="color:#7FD8FF">linkedin.com/in/jamestheuri</a>']; },
+    github: function(){ window.open('https://github.com/jamestheuri','_blank','noopener'); return ['Opening GitHub…']; },
+    linkedin: function(){ window.open('https://www.linkedin.com/in/jamestheuri/','_blank','noopener'); return ['Opening LinkedIn…']; },
+    theme: function(){ themeBtn.click(); return ['Theme switched.']; },
+    date: function(){ return [new Date().toString()]; },
+    sudo: function(){ return ['Nice try. Permission denied 🙂']; },
+    ls: function(){ return ['about.txt  skills.txt  projects/  certs/  contact.txt']; },
+    clear: function(){ out.innerHTML = ''; return []; }
+  };
+  cmds.cv = cmds.experience;
+  function run(raw){
+    var c = raw.trim().toLowerCase();
+    line('<span class="p">james@portfolio:~$</span> ' + esc(raw));
+    if (!c) return;
+    hist.push(raw); hi = hist.length;
+    var fn = cmds[c.split(/\s+/)[0]];
+    if (!fn){ line('command not found: ' + esc(c) + '. Type <span class="c">help</span> to see commands.', 'm'); return; }
+    fn().forEach(function(l){ line(l); });
+  }
+  input.addEventListener('keydown', function(e){
+    if (e.key === 'Enter'){ run(input.value); input.value = ''; }
+    else if (e.key === 'ArrowUp'){ if (hi > 0){ hi--; input.value = hist[hi]; } e.preventDefault(); }
+    else if (e.key === 'ArrowDown'){ if (hi < hist.length - 1){ hi++; input.value = hist[hi]; } else { hi = hist.length; input.value = ''; } e.preventDefault(); }
+    else if (e.key === 'Tab'){ var m = Object.keys(cmds).filter(function(k){ return k.indexOf(input.value.toLowerCase()) === 0; }); if (input.value && m.length === 1){ input.value = m[0]; } e.preventDefault(); }
+  });
+  body.addEventListener('click', function(e){ if (e.target.tagName !== 'A') input.focus({preventScroll:true}); });
+  document.querySelectorAll('.term-hint button').forEach(function(b){ b.addEventListener('click', function(){ run(b.dataset.cmd); }); });
+
+  line('<span class="m">Welcome! This terminal works. Type <span class="c">help</span> or tap a command below.</span>');
+  if (reduce){ run('whoami'); }
+  else {
+    var demo = 'whoami', k = 0;
+    setTimeout(function typeDemo(){
+      if (k <= demo.length){ input.value = demo.slice(0, k++); setTimeout(typeDemo, 90); }
+      else { run(demo); input.value = ''; }
+    }, 900);
+  }
+})();
+</script>
+</body>
+</html>

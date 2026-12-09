@@ -48,6 +48,9 @@ section{padding:88px 0 24px}
 .btn-primary{background:#3DD39B;color:#0F3D2E}
 .btn-ghost{border-color:#5E8F7C;color:#EAF5EF;background:transparent}
 :focus-visible{outline:3px solid #3DD39B;outline-offset:3px}
+*{-webkit-tap-highlight-color:transparent}
+:focus:not(:focus-visible){outline:none}
+button,a{-webkit-touch-callout:none}
 
 header.nav{position:sticky;top:0;z-index:50;background:rgba(15,61,46,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(61,211,155,.15)}
 [data-theme="dark"] header.nav{background:rgba(8,24,18,.88)}

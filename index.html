@@ -14,16 +14,23 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#F3F7F4; --surface:#FFFFFF; --line:#D5E6DD; --text:#0F2A21; --muted:#3E5A4F; --heading:#0F3D2E;
+  --bg:#F3F7F4; --surface:#FFFFFF; --line:#C7DDD1; --text:#0F2A21; --muted:#3E5A4F; --heading:#0F3D2E;
   --accent:#1A6B4E; --accent-2:#3DD39B; --chip:#E6F3EC; --chip-text:#1A5641;
-  --hero:#0F3D2E; --hero-text:#CFE7DB; --shadow:0 10px 30px rgba(15,61,46,.08);
+  --hero:#0F3D2E; --hero-text:#CFE7DB; --shadow:0 10px 30px rgba(15,61,46,.08); --bg-alt:#E8F1EC; --grid:rgba(26,107,78,.07);
 }
 [data-theme="dark"]{
   --bg:#0B1F18; --surface:#11291F; --line:#1F4536; --text:#E2F1EA; --muted:#A3C2B5; --heading:#EAF7F0;
   --accent:#3DD39B; --accent-2:#3DD39B; --chip:#173A2D; --chip-text:#B9E8D3;
-  --hero:#081812; --hero-text:#BFDCCF; --shadow:0 10px 30px rgba(0,0,0,.35);
+  --hero:#081812; --hero-text:#BFDCCF; --shadow:0 10px 30px rgba(0,0,0,.35); --bg-alt:#0E251C; --grid:rgba(61,211,155,.06);
 }
 *{box-sizing:border-box}
+.kicker{font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--accent);margin:0 0 10px;letter-spacing:.02em}
+.kicker b{color:var(--accent-2);font-weight:500}
+.alt{background:var(--bg-alt);position:relative}
+.alt::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:40px 40px;mask-image:linear-gradient(180deg,transparent,#000 15%,#000 85%,transparent);-webkit-mask-image:linear-gradient(180deg,transparent,#000 15%,#000 85%,transparent);pointer-events:none}
+.alt>.wrap{position:relative}
+section.alt{padding-bottom:88px}
+
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.6;transition:background .3s,color .3s}
 a{color:var(--accent)}
@@ -96,6 +103,13 @@ header.nav{position:sticky;top:0;z-index:50;background:rgba(15,61,46,.88);backdr
 .about h2{flex:1 1 240px}
 .about div{flex:999 1 520px;min-width:0;font-size:18px;color:var(--muted)}
 .about p{margin:0 0 16px}
+.process{display:flex;align-items:stretch;gap:12px;margin-top:44px;flex-wrap:wrap}
+.step{flex:1 1 220px;padding:22px 24px;border-left:3px solid var(--accent-2);background:var(--surface);border-radius:0 14px 14px 0;box-shadow:var(--shadow)}
+.step-n{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--accent)}
+.step h3{font-size:22px;margin:4px 0 6px}
+.step p{margin:0;color:var(--muted)}
+.step-arrow{align-self:center;color:var(--accent-2);font-size:24px;font-weight:700}
+@media (max-width:760px){.step-arrow{display:none}}
 .pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:40px}
 .pillars .card{padding:28px}
 .pillars h3{font-size:22px;margin:14px 0 6px}
@@ -111,9 +125,9 @@ header.nav{position:sticky;top:0;z-index:50;background:rgba(15,61,46,.88);backdr
 @keyframes pop{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
 
 .timeline{position:relative;padding-left:32px}
-.timeline::before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--accent-2),var(--line))}
+.tl-item:not(:last-child)::after{content:"";position:absolute;left:-22px;top:38px;width:2px;height:calc(100% + 22px);background:var(--accent-2);opacity:.7}
 .tl-item{position:relative;margin-bottom:22px}
-.tl-item::before{content:"";position:absolute;left:-29px;top:30px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--accent-2)}
+.tl-item::before{content:"";position:absolute;left:-29px;top:30px;width:16px;height:16px;box-sizing:border-box;border-radius:50%;background:var(--bg);border:3px solid var(--accent-2);z-index:1}
 .tl-item .card{padding:28px 32px}
 .tl-date{font-size:14px;font-weight:600;color:var(--accent);margin:0 0 6px}
 .tl-item h3{font-size:24px}
@@ -121,6 +135,14 @@ header.nav{position:sticky;top:0;z-index:50;background:rgba(15,61,46,.88);backdr
 .tl-item p.d{margin:0;color:var(--muted)}
 .now{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#0F3D2E;background:#3DD39B;padding:3px 10px;border-radius:999px;margin-left:10px;vertical-align:middle}
 
+.badges{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:14px}
+@media (max-width:520px){.badges{grid-template-columns:1fr}}
+.badge{display:flex;align-items:center;gap:16px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--surface);transition:border-color .2s,transform .2s}
+.badge:hover{border-color:var(--accent-2);transform:translateX(4px)}
+.badge-tag{flex:none;width:64px;height:64px;border-radius:12px;background:#0F3D2E;color:#3DD39B;font-family:'JetBrains Mono',monospace;font-weight:500;font-size:15px;display:flex;align-items:center;justify-content:center}
+.badge h3{font-size:17px;line-height:1.3}
+.badge p{margin:2px 0 0;color:var(--muted);font-size:14px}
+.badge p b{color:var(--accent);font-weight:600}
 .certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
 .cert{padding:24px;display:flex;flex-direction:column;gap:6px}
 .cert h3{font-size:18px;line-height:1.3;margin-top:10px}
@@ -147,6 +169,47 @@ header.nav{position:sticky;top:0;z-index:50;background:rgba(15,61,46,.88);backdr
 @keyframes nudge{50%{transform:translateX(3px)}}
 .arch-note{margin:10px 0 0;font-size:14px;color:var(--muted)}
 
+
+.proj-list{display:flex;flex-direction:column;gap:56px}
+.proj-row{display:flex;flex-wrap:wrap;gap:40px;align-items:center}
+.proj-row.rev{flex-direction:row-reverse}
+.proj-visual{flex:1 1 420px;min-width:0;display:flex;justify-content:center;padding:28px;border-radius:20px;background:linear-gradient(135deg,#0F3D2E,#1A5641);box-shadow:var(--shadow)}
+.proj-text{flex:1 1 380px;min-width:0}
+.proj-text .proj-ic{margin-bottom:14px;width:48px;height:48px}
+.proj-text h3{font-size:28px;margin-bottom:10px}
+.proj-text>p{color:var(--muted);margin:0 0 16px}
+.proj-text .arch{margin-top:18px;gap:6px;padding:14px}
+.proj-text .node{padding:6px 9px;font-size:12px}
+.proj-text .arrow{font-size:13px}
+.alt .chip{background:var(--surface);border:1px solid var(--line)}
+.badge p b{white-space:nowrap}
+@media (max-width:520px){.badge p b{display:block}.proj-text .arch{display:grid;grid-template-columns:1fr 1fr;gap:8px}.proj-text .arch .arrow{display:none}}
+.mock-note{margin:0;font-size:13px;color:var(--muted);text-align:center}
+.mock{font-family:Inter,sans-serif;color:#0F2A21}
+.mock-browser{width:100%;max-width:460px;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.3)}
+.mb-bar{display:flex;align-items:center;gap:6px;padding:10px 12px;background:#EEF4F0;border-bottom:1px solid #D5E6DD}
+.mb-bar i{width:10px;height:10px;border-radius:50%;background:#C7DDD1}
+.mb-bar span{margin-left:8px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#3E5A4F}
+.mb-body{padding:14px;font-size:12px}
+.mb-top{display:flex;justify-content:space-between;gap:8px;margin-bottom:10px}
+.mb-search{flex:1;border:1px solid #D5E6DD;border-radius:6px;padding:6px 8px;color:#6B8679}
+.mb-btn{background:#1A6B4E;color:#fff;border-radius:6px;padding:6px 10px;font-weight:600;white-space:nowrap}
+.mb-row{display:grid;grid-template-columns:1fr 1.6fr .9fr .7fr;gap:8px;align-items:center;padding:8px 4px;border-top:1px solid #EEF4F0}
+.mb-head{color:#6B8679;font-weight:600;border-top:0}
+.mb-row span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mb-row .ok{color:#1A6B4E;font-weight:600}
+.mb-row .warn{color:#9A5B00;font-weight:600}
+.mb-row .act{justify-self:end;border:1px solid #1A6B4E;color:#1A6B4E;border-radius:5px;padding:2px 8px;font-weight:600}
+.mock-phone{width:220px;background:#06140F;border-radius:30px;padding:14px 12px 22px;box-shadow:0 18px 40px rgba(0,0,0,.35);border:2px solid #2E7A5E}
+.ph-notch{width:70px;height:16px;border-radius:0 0 10px 10px;background:#06140F;margin:-14px auto 10px;border:2px solid #2E7A5E;border-top:0}
+.ph-card{background:#fff;border-radius:18px;padding:16px;text-align:center}
+.ph-head{display:flex;align-items:center;gap:10px;text-align:left;margin-bottom:12px}
+.ph-av{width:38px;height:38px;border-radius:50%;background:#C7DDD1;flex:none}
+.ph-head b{display:block;font-size:14px}
+.ph-head small{color:#6B8679;font-size:11px}
+.ph-qr{display:inline-block;padding:8px;border:1px solid #D5E6DD;border-radius:10px}
+.ph-ok{margin:10px 0 0;color:#1A6B4E;font-weight:700;font-size:13px}
+@media (max-width:520px){.mb-row{grid-template-columns:1fr .9fr .7fr}.mb-row span:nth-child(2){display:none}}
 .contact{background:#0F3D2E;border-radius:24px;padding:56px 40px;display:flex;flex-wrap:wrap;gap:32px;align-items:center;justify-content:space-between;color:#CFE7DB;position:relative;overflow:hidden}
 [data-theme="dark"] .contact{background:#081812;border:1px solid #1F4536}
 .contact h2{color:#fff;font-size:clamp(30px,4vw,40px);margin-bottom:10px}
@@ -202,8 +265,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:40px 24px 48p
       <p class="eyebrow">Software Engineer · Nairobi, Kenya</p>
       <h1>Hi, I'm James Theuri.</h1>
       <p class="typed-line">I build <span class="typed" id="typed">web systems</span></p>
-      <p class="lead">From early prototypes with innovators to production releases: I build, test and deploy software that people rely on.</p>
-      <div class="hero-ctas">
+            <div class="hero-ctas">
         <a class="btn btn-primary" href="#work">See my work</a>
         <a class="btn btn-ghost" href="#contact">Contact me</a>
       </div>
@@ -226,6 +288,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:40px 24px 48p
 <main>
 <section id="about">
   <div class="wrap">
+    <p class="kicker reveal"><b>01</b> / about</p>
     <div class="about reveal">
       <h2 class="section-title">About me<span>.</span></h2>
       <div>
@@ -234,10 +297,12 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:40px 24px 48p
       </div>
     </div>
 
-    <div class="pillars">
-      <div class="card reveal"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#1A6B4E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke:var(--accent)"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg><h3>Build</h3><p>Developing features and applications from idea to working code.</p></div>
-      <div class="card reveal"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke:var(--accent)"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg><h3>Test</h3><p>Testing projects carefully so bugs are caught before users see them.</p></div>
-      <div class="card reveal"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke:var(--accent)"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1z"></path><path d="M12 15l-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 0 1-4 2z"></path><path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0"></path><path d="M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"></path></svg><h3>Deploy</h3><p>Shipping projects to servers and keeping releases smooth.</p></div>
+    <div class="process reveal">
+      <div class="step"><span class="step-n">01</span><h3>Build</h3><p>Developing features and applications from idea to working code.</p></div>
+      <span class="step-arrow" aria-hidden="true">→</span>
+      <div class="step"><span class="step-n">02</span><h3>Test</h3><p>Testing projects carefully so bugs are caught before users see them.</p></div>
+      <span class="step-arrow" aria-hidden="true">→</span>
+      <div class="step"><span class="step-n">03</span><h3>Deploy</h3><p>Shipping projects to servers and keeping releases smooth.</p></div>
     </div>
 
     <div class="skills reveal">
@@ -254,8 +319,9 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:40px 24px 48p
   </div>
 </section>
 
-<section id="experience">
+<section id="experience" class="alt">
   <div class="wrap">
+    <p class="kicker reveal"><b>02</b> / experience</p>
     <h2 class="section-title reveal">Experience<span>.</span></h2>
     <div class="timeline">
       <div class="tl-item reveal"><div class="card">
@@ -281,59 +347,71 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:40px 24px 48p
 
 <section id="certifications">
   <div class="wrap">
+    <p class="kicker reveal"><b>03</b> / certifications</p>
     <h2 class="section-title reveal">Certifications<span>.</span></h2>
-    <div class="certs">
-      <div class="card cert reveal"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke:var(--accent)"><circle cx="12" cy="9" r="6"></circle><path d="M8.5 14 7 22l5-3 5 3-1.5-8"></path></svg><h3>CCNA: Introduction to Networks</h3><p class="org">Cisco Networking Academy</p><p class="dt">Jul 2025</p></div>
-      <div class="card cert reveal"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke:var(--accent)"><circle cx="12" cy="9" r="6"></circle><path d="M8.5 14 7 22l5-3 5 3-1.5-8"></path></svg><h3>CCNA: Switching, Routing, and Wireless Essentials</h3><p class="org">Cisco Networking Academy</p><p class="dt">Jul 2025</p></div>
-      <div class="card cert reveal"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke:var(--accent)"><circle cx="12" cy="9" r="6"></circle><path d="M8.5 14 7 22l5-3 5 3-1.5-8"></path></svg><h3>HCIA-Datacom</h3><p class="org">Huawei</p><p class="dt">Aug 2025</p></div>
-      <div class="card cert reveal"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke:var(--accent)"><circle cx="12" cy="9" r="6"></circle><path d="M8.5 14 7 22l5-3 5 3-1.5-8"></path></svg><h3>CCNA: Enterprise Networking, Security, and Automation</h3><p class="org">Cisco Networking Academy</p><p class="dt">Oct 2025</p></div>
+    <div class="badges">
+      <div class="badge reveal"><span class="badge-tag">CCNA</span><div><h3>Introduction to Networks</h3><p>Cisco Networking Academy · <b>Jul 2025</b></p></div></div>
+      <div class="badge reveal"><span class="badge-tag">CCNA</span><div><h3>Switching, Routing, and Wireless Essentials</h3><p>Cisco Networking Academy · <b>Jul 2025</b></p></div></div>
+      <div class="badge reveal"><span class="badge-tag">HCIA</span><div><h3>Datacom</h3><p>Huawei · <b>Aug 2025</b></p></div></div>
+      <div class="badge reveal"><span class="badge-tag">CCNA</span><div><h3>Enterprise Networking, Security, and Automation</h3><p>Cisco Networking Academy · <b>Oct 2025</b></p></div></div>
     </div>
   </div>
 </section>
 
-<section id="work">
+<section id="work" class="alt">
   <div class="wrap">
+    <p class="kicker reveal"><b>04</b> / work</p>
     <h2 class="section-title reveal" style="margin-bottom:10px">Selected work<span>.</span></h2>
-    <p class="reveal" style="margin:0 0 36px;color:var(--muted);max-width:640px">Both are internal systems, so they aren't shown publicly. Open "How it works" to see how each one is put together.</p>
-    <div class="proj-grid">
-      <article class="card proj reveal">
-        <div class="proj-ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#3DD39B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="M22 6l-10 7L2 6"></path></svg></div>
-        <h3>Email Admin System</h3>
-        <p>An admin system that lets an organisation manage its email accounts in one place. It uses Google APIs to create accounts, reset passwords and handle everything else email admins need.</p>
-        <div class="tags"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">Node.js</span><span class="chip">REST APIs</span><span class="chip">Google APIs</span><span class="chip">PostgreSQL</span></div>
-        <button class="expand" aria-expanded="false" aria-controls="flow1">How it works <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
-        <div class="flow" id="flow1"><div>
-          <div class="arch">
-            <span class="node">Admin UI<small>HTML + CSS</small></span><span class="arrow" aria-hidden="true">→</span>
-            <span class="node">REST API<small>Node.js</small></span><span class="arrow" aria-hidden="true">→</span>
-            <span class="node">Google APIs<small>accounts, passwords</small></span>
-            <span class="node" style="margin-left:auto">PostgreSQL<small>records &amp; logs</small></span>
+    <p class="reveal" style="margin:0 0 44px;color:var(--muted);max-width:640px">Two internal systems I'm building, testing and deploying. Here's what they do and how they're put together.</p>
+    <div class="proj-list">
+      <article class="proj-row reveal">
+        <div class="proj-visual">
+          <div class="mock mock-browser" aria-hidden="true">
+            <div class="mb-bar"><i></i><i></i><i></i><span>admin · email accounts</span></div>
+            <div class="mb-body">
+              <div class="mb-top"><span class="mb-search">Search accounts…</span><span class="mb-btn">+ New account</span></div>
+              <div class="mb-row mb-head"><span>Name</span><span>Email</span><span>Status</span><span></span></div>
+              <div class="mb-row"><span>A. Wanjiku</span><span>a.wanjiku@org.example</span><span class="ok">Active</span><span class="act">Reset</span></div>
+              <div class="mb-row"><span>B. Otieno</span><span>b.otieno@org.example</span><span class="ok">Active</span><span class="act">Reset</span></div>
+              <div class="mb-row"><span>C. Mwangi</span><span>c.mwangi@org.example</span><span class="warn">Suspended</span><span class="act">Restore</span></div>
+            </div>
           </div>
-          <p class="arch-note">The admin works in a simple web interface. Each action goes through a Node.js API, which calls Google's APIs to create accounts or reset passwords, and keeps records in PostgreSQL.</p>
-        </div></div>
+        </div>
+        <div class="proj-text">
+          <div class="proj-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3DD39B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="M22 6l-10 7L2 6"></path></svg></div>
+          <h3>Email Admin System</h3>
+          <p>An admin system that lets an organisation manage its email accounts in one place. It uses Google APIs to create accounts, reset passwords and handle everything else email admins need.</p>
+          <div class="tags"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">Node.js</span><span class="chip">REST APIs</span><span class="chip">Google APIs</span><span class="chip">PostgreSQL</span></div>
+          <div class="arch"><span class="node">Admin UI<small>HTML + CSS</small></span><span class="arrow flowing" aria-hidden="true">→</span><span class="node">REST API<small>Node.js</small></span><span class="arrow flowing" aria-hidden="true">→</span><span class="node">Google APIs<small>accounts</small></span><span class="arrow flowing" aria-hidden="true">→</span><span class="node">PostgreSQL<small>records</small></span></div>
+          <p class="arch-note">Each admin action goes through a Node.js API, which calls Google's APIs and keeps records in PostgreSQL.</p>
+        </div>
       </article>
-
-      <article class="card proj reveal">
-        <div class="proj-ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#3DD39B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect><path d="M14 14h3v3h-3z"></path><path d="M21 14v7h-4"></path></svg></div>
-        <h3>Virtual ID System</h3>
-        <p>A digital ID system that replaces physical cards: each person gets a virtual ID with a QR code that can be scanned to verify who they are.</p>
-        <div class="tags"><span class="chip">Django</span><span class="chip">Python</span><span class="chip">MySQL</span><span class="chip">QR codes</span></div>
-        <button class="expand" aria-expanded="false" aria-controls="flow2">How it works <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
-        <div class="flow" id="flow2"><div>
-          <div class="arch">
-            <span class="node">Virtual ID<small>QR code</small></span><span class="arrow" aria-hidden="true">→</span>
-            <span class="node">Scanner<small>phone camera</small></span><span class="arrow" aria-hidden="true">→</span>
-            <span class="node">Django app<small>verification</small></span><span class="arrow" aria-hidden="true">→</span>
-            <span class="node">MySQL<small>ID records</small></span>
+      <article class="proj-row reveal rev">
+        <div class="proj-visual">
+          <div class="mock mock-phone" aria-hidden="true">
+            <div class="ph-notch"></div>
+            <div class="ph-card">
+              <div class="ph-head"><span class="ph-av"></span><div><b>Jane Doe</b><small>Staff · ID-000123</small></div></div>
+              <div class="ph-qr"><svg viewBox="0 0 84 84" width="96" height="96" aria-hidden="true" shape-rendering="crispEdges"><rect width="84" height="84" fill="#fff"/><g fill="#0F3D2E"><rect x="32" y="0" width="4" height="4"/><rect x="36" y="0" width="4" height="4"/><rect x="44" y="0" width="4" height="4"/><rect x="32" y="4" width="4" height="4"/><rect x="36" y="4" width="4" height="4"/><rect x="44" y="4" width="4" height="4"/><rect x="48" y="4" width="4" height="4"/><rect x="32" y="8" width="4" height="4"/><rect x="36" y="8" width="4" height="4"/><rect x="40" y="8" width="4" height="4"/><rect x="48" y="8" width="4" height="4"/><rect x="32" y="12" width="4" height="4"/><rect x="48" y="12" width="4" height="4"/><rect x="36" y="16" width="4" height="4"/><rect x="44" y="16" width="4" height="4"/><rect x="48" y="16" width="4" height="4"/><rect x="32" y="20" width="4" height="4"/><rect x="36" y="20" width="4" height="4"/><rect x="44" y="20" width="4" height="4"/><rect x="36" y="24" width="4" height="4"/><rect x="44" y="24" width="4" height="4"/><rect x="48" y="24" width="4" height="4"/><rect x="32" y="28" width="4" height="4"/><rect x="40" y="28" width="4" height="4"/><rect x="44" y="28" width="4" height="4"/><rect x="0" y="32" width="4" height="4"/><rect x="4" y="32" width="4" height="4"/><rect x="16" y="32" width="4" height="4"/><rect x="36" y="32" width="4" height="4"/><rect x="44" y="32" width="4" height="4"/><rect x="48" y="32" width="4" height="4"/><rect x="56" y="32" width="4" height="4"/><rect x="64" y="32" width="4" height="4"/><rect x="0" y="36" width="4" height="4"/><rect x="16" y="36" width="4" height="4"/><rect x="28" y="36" width="4" height="4"/><rect x="36" y="36" width="4" height="4"/><rect x="56" y="36" width="4" height="4"/><rect x="60" y="36" width="4" height="4"/><rect x="68" y="36" width="4" height="4"/><rect x="72" y="36" width="4" height="4"/><rect x="76" y="36" width="4" height="4"/><rect x="80" y="36" width="4" height="4"/><rect x="0" y="40" width="4" height="4"/><rect x="8" y="40" width="4" height="4"/><rect x="12" y="40" width="4" height="4"/><rect x="16" y="40" width="4" height="4"/><rect x="24" y="40" width="4" height="4"/><rect x="28" y="40" width="4" height="4"/><rect x="48" y="40" width="4" height="4"/><rect x="52" y="40" width="4" height="4"/><rect x="56" y="40" width="4" height="4"/><rect x="68" y="40" width="4" height="4"/><rect x="72" y="40" width="4" height="4"/><rect x="76" y="40" width="4" height="4"/><rect x="80" y="40" width="4" height="4"/><rect x="8" y="44" width="4" height="4"/><rect x="12" y="44" width="4" height="4"/><rect x="16" y="44" width="4" height="4"/><rect x="20" y="44" width="4" height="4"/><rect x="48" y="44" width="4" height="4"/><rect x="68" y="44" width="4" height="4"/><rect x="72" y="44" width="4" height="4"/><rect x="76" y="44" width="4" height="4"/><rect x="0" y="48" width="4" height="4"/><rect x="4" y="48" width="4" height="4"/><rect x="8" y="48" width="4" height="4"/><rect x="12" y="48" width="4" height="4"/><rect x="16" y="48" width="4" height="4"/><rect x="20" y="48" width="4" height="4"/><rect x="24" y="48" width="4" height="4"/><rect x="28" y="48" width="4" height="4"/><rect x="32" y="48" width="4" height="4"/><rect x="36" y="48" width="4" height="4"/><rect x="40" y="48" width="4" height="4"/><rect x="52" y="48" width="4" height="4"/><rect x="56" y="48" width="4" height="4"/><rect x="60" y="48" width="4" height="4"/><rect x="64" y="48" width="4" height="4"/><rect x="68" y="48" width="4" height="4"/><rect x="80" y="48" width="4" height="4"/><rect x="36" y="52" width="4" height="4"/><rect x="40" y="52" width="4" height="4"/><rect x="44" y="52" width="4" height="4"/><rect x="48" y="52" width="4" height="4"/><rect x="56" y="52" width="4" height="4"/><rect x="60" y="52" width="4" height="4"/><rect x="72" y="52" width="4" height="4"/><rect x="80" y="52" width="4" height="4"/><rect x="48" y="56" width="4" height="4"/><rect x="52" y="56" width="4" height="4"/><rect x="56" y="56" width="4" height="4"/><rect x="72" y="56" width="4" height="4"/><rect x="76" y="56" width="4" height="4"/><rect x="52" y="60" width="4" height="4"/><rect x="60" y="60" width="4" height="4"/><rect x="64" y="60" width="4" height="4"/><rect x="68" y="60" width="4" height="4"/><rect x="72" y="60" width="4" height="4"/><rect x="76" y="60" width="4" height="4"/><rect x="36" y="64" width="4" height="4"/><rect x="52" y="64" width="4" height="4"/><rect x="56" y="64" width="4" height="4"/><rect x="60" y="64" width="4" height="4"/><rect x="64" y="64" width="4" height="4"/><rect x="68" y="64" width="4" height="4"/><rect x="32" y="68" width="4" height="4"/><rect x="44" y="68" width="4" height="4"/><rect x="64" y="68" width="4" height="4"/><rect x="68" y="68" width="4" height="4"/><rect x="76" y="68" width="4" height="4"/><rect x="36" y="72" width="4" height="4"/><rect x="40" y="72" width="4" height="4"/><rect x="52" y="72" width="4" height="4"/><rect x="56" y="72" width="4" height="4"/><rect x="60" y="72" width="4" height="4"/><rect x="72" y="72" width="4" height="4"/><rect x="36" y="76" width="4" height="4"/><rect x="44" y="76" width="4" height="4"/><rect x="48" y="76" width="4" height="4"/><rect x="68" y="76" width="4" height="4"/><rect x="80" y="76" width="4" height="4"/><rect x="32" y="80" width="4" height="4"/><rect x="36" y="80" width="4" height="4"/><rect x="40" y="80" width="4" height="4"/><rect x="48" y="80" width="4" height="4"/><rect x="52" y="80" width="4" height="4"/><rect x="56" y="80" width="4" height="4"/><rect x="64" y="80" width="4" height="4"/><rect x="68" y="80" width="4" height="4"/><rect x="80" y="80" width="4" height="4"/></g><rect x="0" y="0" width="28" height="28" fill="#0F3D2E"/><rect x="4" y="4" width="20" height="20" fill="#fff"/><rect x="8" y="8" width="12" height="12" fill="#0F3D2E"/><rect x="56" y="0" width="28" height="28" fill="#0F3D2E"/><rect x="60" y="4" width="20" height="20" fill="#fff"/><rect x="64" y="8" width="12" height="12" fill="#0F3D2E"/><rect x="0" y="56" width="28" height="28" fill="#0F3D2E"/><rect x="4" y="60" width="20" height="20" fill="#fff"/><rect x="8" y="64" width="12" height="12" fill="#0F3D2E"/></svg></div>
+              <p class="ph-ok">✓ Verified</p>
+            </div>
           </div>
-          <p class="arch-note">Each person's ID carries a QR code. Scanning it sends the code to the Django app, which looks up the record in MySQL and confirms who the person is.</p>
-        </div></div>
+        </div>
+        <div class="proj-text">
+          <div class="proj-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3DD39B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect><path d="M14 14h3v3h-3z"></path><path d="M21 14v7h-4"></path></svg></div>
+          <h3>Virtual ID System</h3>
+          <p>A digital ID system that replaces physical cards: each person gets a virtual ID with a QR code that can be scanned to verify who they are.</p>
+          <div class="tags"><span class="chip">Django</span><span class="chip">Python</span><span class="chip">MySQL</span><span class="chip">QR codes</span></div>
+          <div class="arch"><span class="node">Virtual ID<small>QR code</small></span><span class="arrow flowing" aria-hidden="true">→</span><span class="node">Scanner<small>phone</small></span><span class="arrow flowing" aria-hidden="true">→</span><span class="node">Django<small>verify</small></span><span class="arrow flowing" aria-hidden="true">→</span><span class="node">MySQL<small>records</small></span></div>
+          <p class="arch-note">Scanning the QR code sends it to the Django app, which checks the record in MySQL and confirms who the person is.</p>
+        </div>
       </article>
+      <p class="mock-note">Screens are illustrative mock-ups with made-up data. The real systems are internal.</p>
     </div>
   </div>
 </section>
 
-<section id="contact" style="padding-bottom:0">
+<section id="contact">
   <div class="wrap">
     <div class="contact reveal">
       <div style="flex:999 1 420px;min-width:0">
@@ -420,16 +498,6 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:40px 24px 48p
     var b = e.target.closest('.tab'); if (!b) return;
     this.querySelectorAll('.tab').forEach(function(t){ t.setAttribute('aria-selected', t === b); });
     renderSkills(b.dataset.cat);
-  });
-
-    document.querySelectorAll('.expand').forEach(function(b){
-    b.addEventListener('click', function(){
-      var open = b.getAttribute('aria-expanded') !== 'true';
-      b.setAttribute('aria-expanded', open);
-      var f = document.getElementById(b.getAttribute('aria-controls'));
-      f.classList.toggle('open', open);
-      f.querySelectorAll('.arrow').forEach(function(a){ a.classList.toggle('flowing', open && !reduce); });
-    });
   });
 
     var toast = document.getElementById('toast'), tt;

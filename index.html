@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>James Theuri | Software Engineer</title>
-<meta name="description" content="James Theuri, software engineer in Nairobi, Kenya. Building, testing and deploying web systems with Node.js, Django, PostgreSQL and MySQL. CCNA and HCIA-Datacom certified.">
-<meta name="theme-color" content="#0B110F">
+<meta name="description" content="James Theuri, software engineer in Nairobi, Kenya. Builds, tests and deploys web systems with Node.js, Django and PostgreSQL, and made wachi, an open-source malicious-URL detector. CCNA and HCIA-Datacom certified.">
+<meta name="theme-color" content="#0B0B0B">
 <meta name="author" content="James Wachira Theuri">
 <meta name="copyright" content="© 2026 James Wachira Theuri. All rights reserved.">
 <link rel="canonical" href="https://jamestheuri.github.io/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "James Theuri", "alternateName": "James Wachira Theuri", "jobTitle": "Software Engineer", "url": "https://jamestheuri.github.io/", "address": {"@type": "PostalAddress", "addressLocality": "Nairobi", "addressCountry": "KE"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "University of Eastern Africa, Baraton"}, "knowsAbout": ["Node.js", "Django", "Python", "PostgreSQL", "MySQL", "Machine learning", "Networking"], "sameAs": ["https://github.com/jamestheuri", "https://www.linkedin.com/in/jamestheuri/"]}</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Code &amp; Canvas">
 <meta property="og:url" content="https://jamestheuri.github.io/">
@@ -22,13 +23,15 @@
 <meta name="twitter:title" content="James Theuri · Software Engineer">
 <meta name="twitter:description" content="Welcome to Code &amp; Canvas: web systems built, tested and deployed with Node.js, Django and Python.">
 <meta name="twitter:image" content="https://jamestheuri.github.io/og-image.png">
+<meta name="twitter:image:alt" content="James Theuri. Welcome to Code &amp; Canvas.">
+<meta property="og:locale" content="en_KE">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital@1&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital@1&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#F3F7F4; --surface:#FFFFFF; --line:#C7DDD1; --text:#0F2A21; --muted:#3E5A4F; --heading:#0F3D2E;
@@ -371,8 +374,19 @@ footer{border-top:1px solid var(--line);margin-top:56px}
 [data-theme="dark"] .ph-qr{background:#fff;border-color:#2A2A2A}
 [data-theme="dark"] .ph-ok{display:inline-block;color:var(--accent);border:1px solid #2F5A35;border-radius:999px;padding:3px 12px}
 
+/* ----- Round 3: readability, focus and motion ----- */
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+.skip{position:absolute;left:16px;top:-60px;z-index:100;background:#FAFAFA;color:#0B0B0B;font-weight:600;padding:10px 18px;border-radius:999px;text-decoration:none;transition:top .2s}
+.skip:focus{top:12px}
+:focus-visible{outline-width:2px;outline-offset:3px}
+[data-theme="dark"] .kicker{color:#949494}
+[data-theme="dark"] .mb-bar span,[data-theme="dark"] .mb-head,[data-theme="dark"] .mb-search,[data-theme="dark"] .ph-head small{color:#9A9A9A}
+[data-theme="dark"] .arrow{color:#8A8A8A}
+.proj-text a:hover{text-decoration-thickness:2px}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .badge:hover,.skip{transform:none}
   .reveal{opacity:1;transform:none;transition:none}
   .typed,.status i,.arrow.flowing,.skill{animation:none}
   .card:hover,.btn:hover{transform:none}
@@ -380,6 +394,7 @@ footer{border-top:1px solid var(--line);margin-top:56px}
 </style>
 </head>
 <body data-author="James Wachira Theuri">
+<a class="skip" href="#about">Skip to content</a>
 <div class="progress" id="progress"></div>
 
 <header class="nav">
@@ -407,7 +422,7 @@ footer{border-top:1px solid var(--line);margin-top:56px}
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <p class="eyebrow">Software Engineer</p>
-      <h1>Hi, I'm James Theuri.<span class="nest">Welcome to <span class="cc"><span class="cc-code">Code</span><span class="cc-amp">&amp;</span><span class="cc-canvas"><span class="ink">Canvas</span></span></span></span></h1>
+      <h1>Hi, I'm James Theuri. <span class="nest">Welcome to <span class="cc"><span class="cc-code">Code</span><span class="cc-amp">&amp;</span><span class="cc-canvas"><span class="ink">Canvas</span></span></span></span></h1>
       <p class="typed-line">I build <span class="typed" id="typed">web systems</span></p>
             <div class="hero-ctas">
         <a class="btn btn-primary" href="#work">See my work</a>

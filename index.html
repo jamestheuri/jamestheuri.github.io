@@ -410,9 +410,32 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:40px 24px 48p
   <div class="wrap">
     <p class="kicker reveal"><b>04</b> / work</p>
     <h2 class="section-title reveal" style="margin-bottom:10px">Selected work<span>.</span></h2>
-    <p class="reveal" style="margin:0 0 44px;color:var(--muted);max-width:640px">Two internal systems I'm building, testing and deploying. Here's what they do and how they're put together.</p>
+    <p class="reveal" style="margin:0 0 44px;color:var(--muted);max-width:640px">An open-source security tool you can try yourself, and two internal systems I'm building, testing and deploying. Here's what they do and how they're put together.</p>
     <div class="proj-list">
       <article class="proj-row reveal">
+        <div class="proj-visual">
+          <div class="mock mock-browser" aria-hidden="true">
+            <div class="mb-bar"><i></i><i></i><i></i><span>wachi · url check</span></div>
+            <div class="mb-body">
+              <div class="mb-top"><span class="mb-search">paste a link…</span><span class="mb-btn">Check</span></div>
+              <div class="mb-row mb-head"><span>Site</span><span>Link</span><span>Verdict</span><span></span></div>
+              <div class="mb-row"><span>school</span><span>school.example.org</span><span class="ok">Good</span><span></span></div>
+              <div class="mb-row"><span>games</span><span>kids-games.example.com</span><span class="ok">Good</span><span></span></div>
+              <div class="mb-row"><span>login</span><span>secure-login.paypa1-verify.example</span><span class="warn">Bad</span><span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="proj-text">
+          <div class="proj-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3DD39B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
+          <h3>wachi: malicious-URL detector</h3>
+          <p>A tool that helps parents check whether a website is safe before their kids visit it. Paste a link and a machine-learning model trained on 420,464 labelled URLs calls it good or bad, with about 97% accuracy on held-out test data.</p>
+          <div class="tags"><span class="chip">Python</span><span class="chip">scikit-learn</span><span class="chip">NLTK</span><span class="chip">Streamlit</span><span class="chip">pandas</span></div>
+          <div class="arch"><span class="node">URL<small>input</small></span><span class="arrow flowing" aria-hidden="true">→</span><span class="node">Tokenizer<small>NLTK</small></span><span class="arrow flowing" aria-hidden="true">→</span><span class="node">Word counts<small>CountVectorizer</small></span><span class="arrow flowing" aria-hidden="true">→</span><span class="node">Classifier<small>Logistic Regression</small></span></div>
+          <p class="arch-note">The URL is split into words, counted, and scored by a Logistic Regression model saved as one pipeline, so the Streamlit app works straight from the raw link.</p>
+          <p style="margin-top:14px"><a href="https://github.com/jamestheuri/wachi" target="_blank" rel="noopener">View the code on GitHub →</a></p>
+        </div>
+      </article>
+      <article class="proj-row reveal rev">
         <div class="proj-visual">
           <div class="mock mock-browser" aria-hidden="true">
             <div class="mb-bar"><i></i><i></i><i></i><span>admin · email accounts</span></div>
@@ -434,7 +457,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:40px 24px 48p
           <p class="arch-note">Each admin action goes through a Node.js API, which calls Google's APIs and keeps records in PostgreSQL.</p>
         </div>
       </article>
-      <article class="proj-row reveal rev">
+      <article class="proj-row reveal">
         <div class="proj-visual">
           <div class="mock mock-phone" aria-hidden="true">
             <div class="ph-notch"></div>
@@ -454,7 +477,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:40px 24px 48p
           <p class="arch-note">Scanning the QR code sends it to the Django app, which checks the record in MySQL and confirms who the person is.</p>
         </div>
       </article>
-      <p class="mock-note">Screens are illustrative mock-ups with made-up data. The real systems are internal.</p>
+      <p class="mock-note">Screens are illustrative mock-ups with made-up data. The Email Admin and Virtual ID systems are internal.</p>
     </div>
   </div>
 </section>
@@ -532,7 +555,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:40px 24px 48p
     var skills = [
     ['Node.js','backend'],['Django','backend'],['Python','backend'],['REST APIs','backend'],['Google APIs','backend'],
     ['HTML','frontend'],['CSS','frontend'],['JavaScript','frontend'],
-    ['PostgreSQL','data'],['MySQL','data'],
+    ['PostgreSQL','data'],['MySQL','data'],['pandas','data'],['scikit-learn','data'],
     ['Routing & Switching','net'],['Wireless','net'],['Network Security','net'],['Network Automation','net'],['Huawei Datacom','net'],
     ['Software Testing','backend'],['Deployment','backend']
   ];
@@ -601,8 +624,8 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:40px 24px 48p
     ]; },
     whoami: function(){ return ['James Theuri, software engineer based in Nairobi, Kenya.','I build, test and deploy web systems, with a networking background.']; },
     hobbies: function(){ return ['When I\'m not coding: art \ud83c\udfa8','It keeps me creative, and that eye for design shows up in what I build.','Welcome to Code & Canvas.']; },
-    skills: function(){ return ['backend   : Node.js, Django, Python, REST APIs, Google APIs','frontend  : HTML, CSS, JavaScript','databases : PostgreSQL, MySQL','network   : CCNA (1-3), HCIA-Datacom','practice  : testing, deployment']; },
-    projects: function(){ return ['[1] Email Admin System   Node.js · Google APIs · PostgreSQL','[2] Virtual ID System    Django · MySQL · QR codes','<span class="m">Both are internal systems, deployed to a test server and in testing.</span>']; },
+    skills: function(){ return ['backend   : Node.js, Django, Python, REST APIs, Google APIs','frontend  : HTML, CSS, JavaScript','data      : PostgreSQL, MySQL, pandas, scikit-learn','network   : CCNA (1-3), HCIA-Datacom','practice  : testing, deployment']; },
+    projects: function(){ return ['[1] wachi                Python · scikit-learn · Streamlit (open source)','[2] Email Admin System   Node.js · Google APIs · PostgreSQL','[3] Virtual ID System    Django · MySQL · QR codes','<span class="m">[2] and [3] are internal systems, deployed to a test server and in testing.</span>']; },
     experience: function(){ return ['2026 →  Software Developer (full-time)','2025    Software Engineering Intern, ICT Authority','        Presidential Digital Talent Programme, Cohort IX']; },
     certs: function(){ return ['✔ CCNA: Introduction to Networks            Jul 2025','✔ CCNA: Switching, Routing & Wireless        Jul 2025','✔ HCIA-Datacom (Huawei)                     Aug 2025','✔ CCNA: Enterprise Networking & Automation   Oct 2025']; },
     education: function(){ return ['BSc Software Engineering, University of Eastern Africa, Baraton (2017 to 2023)']; },

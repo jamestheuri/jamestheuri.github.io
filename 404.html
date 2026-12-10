@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>404 · Page not found | James Theuri</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B110F">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:#0B110F;color:#DCE6E1;font-family:Inter,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;padding:24px;background-image:radial-gradient(rgba(76,199,151,.12) 1.4px,transparent 1.4px);background-size:28px 28px}
+main{width:100%;max-width:640px}
+.code{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(84px,18vw,140px);line-height:1;color:#ECF3EF;margin:0}
+.code span{color:#4CC797}
+.term{margin:28px 0 32px;background:#080D0B;border:1px solid #22302B;border-radius:12px;overflow:hidden;font-family:'JetBrains Mono',monospace;font-size:14px}
+.bar{display:flex;align-items:center;gap:7px;padding:10px 14px;background:#0E1513;border-bottom:1px solid #22302B;color:#93A79D;font-size:12px}
+.bar i{width:11px;height:11px;border-radius:50%;display:inline-block}
+.body{padding:14px 16px;line-height:1.7}
+.p{color:#4CC797}.e{color:#FF8A65}.m{color:#93A79D}
+.cur{display:inline-block;width:8px;height:15px;background:#4CC797;vertical-align:-2px;animation:b 1s step-end infinite}
+@keyframes b{50%{opacity:0}}
+.btn{display:inline-flex;align-items:center;gap:8px;background:#4CC797;color:#0B110F;font-weight:600;text-decoration:none;padding:13px 24px;border-radius:999px}
+.btn:hover{filter:brightness(1.08)}
+:focus-visible{outline:3px solid #4CC797;outline-offset:3px}
+*{-webkit-tap-highlight-color:transparent}
+@media (prefers-reduced-motion:reduce){.cur{animation:none}}
+</style>
+</head>
+<body>
+<main>
+  <p class="code">404<span>.</span></p>
+  <div class="term" role="img" aria-label="Terminal showing that the page was not found">
+    <div class="bar"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i><span style="margin-left:8px">james@portfolio: ~</span></div>
+    <div class="body">
+      <div><span class="p">james@portfolio:~$</span> cd <span id="path">this-page</span></div>
+      <div class="e">bash: cd: no such file or directory</div>
+      <div class="m"># This page moved, or it never existed.</div>
+      <div><span class="p">james@portfolio:~$</span> <span class="cur"></span></div>
+    </div>
+  </div>
+  <a class="btn" href="/">← Back to Code &amp; Canvas</a>
+</main>
+<script>
+(function(){
+  var p = location.pathname.replace(/^\/+/, '') || 'this-page';
+  if (p.length > 40) p = p.slice(0, 40) + '…';
+  document.getElementById('path').textContent = p;
+})();
+</script>
+</body>
+</html>

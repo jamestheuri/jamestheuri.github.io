@@ -100,7 +100,7 @@ header.nav{position:sticky;top:0;z-index:50;background:rgba(15,61,46,.88);backdr
 .hero h1{color:#fff;font-size:clamp(42px,6vw,72px);font-weight:700}
 .hero h1 .nest{display:block;margin-top:10px;font-size:.5em;font-weight:400;color:#CFE7DB;letter-spacing:0}
 .hero h1 .nest em{font-style:normal;color:#3DD39B}
-.cc{display:inline-flex;align-items:baseline;gap:.22em;margin-left:.2em;white-space:nowrap}
+.cc{display:inline-flex;align-items:baseline;gap:.22em;white-space:nowrap}
 .cc-code{font-family:'JetBrains Mono',monospace;font-weight:500;color:#3DD39B;font-size:.88em;letter-spacing:-.02em}
 .cc-code::before{content:"<";opacity:.55}.cc-code::after{content:"/>";opacity:.55}
 .cc-amp{font-family:'Playfair Display',Georgia,serif;font-style:italic;color:#F2C14E;font-size:1.25em;line-height:1}
@@ -391,6 +391,11 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-r
   .typed,.status i,.arrow.flowing,.skill{animation:none}
   .card:hover,.btn:hover{transform:none}
 }
+
+/* Dec 11: shorter terminal on phones, status pill that wraps cleanly */
+@media (max-width:935px){.term-body{height:auto;min-height:0;max-height:320px}}
+.status i{flex:none}
+@media (max-width:520px){.status{border-radius:18px;align-items:flex-start;line-height:1.45}.status i{margin-top:5px}}
 </style>
 </head>
 <body data-author="James Wachira Theuri">
@@ -428,7 +433,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-r
         <a class="btn btn-primary" href="#work">See my work</a>
         <a class="btn btn-ghost" href="#contact">Contact me</a>
       </div>
-      <div class="status"><i></i>Currently building and testing internal systems</div>
+      <div class="status"><i></i>Now testing an email admin system and a QR-code virtual ID</div>
     </div>
 
     <div class="term" role="region" aria-label="Interactive terminal">
@@ -665,11 +670,10 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-r
   }
 
     var skills = [
-    ['Node.js','backend'],['Django','backend'],['Python','backend'],['REST APIs','backend'],['Google APIs','backend'],
-    ['HTML','frontend'],['CSS','frontend'],['JavaScript','frontend'],
-    ['PostgreSQL','data'],['MySQL','data'],['pandas','data'],['scikit-learn','data'],
-    ['Routing & Switching','net'],['Wireless','net'],['Network Security','net'],['Network Automation','net'],['Huawei Datacom','net'],
-    ['Software Testing','backend'],['Deployment','backend']
+    ['Node.js','backend'],['Django','backend'],['Python','backend'],['REST APIs','backend'],
+    ['JavaScript','frontend'],['HTML & CSS','frontend'],
+    ['PostgreSQL','data'],['MySQL','data'],['scikit-learn','data'],
+    ['Routing & Switching','net'],['Network Security','net'],['Network Automation','net']
   ];
   var grid = document.getElementById('skill-grid');
   function renderSkills(cat){

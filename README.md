@@ -1,20 +1,18 @@
-# 🌐 jamestheuri.github.io
+# jamestheuri.github.io
 
-My personal developer portfolio, live at **[jamestheuri.github.io](https://jamestheuri.github.io)**.
+This is my personal portfolio. You can see it live at [jamestheuri.github.io](https://jamestheuri.github.io).
 
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
-![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-222222?style=flat-square&logo=githubpages&logoColor=white)
+I built it with plain HTML, CSS and JavaScript in a single file, with no frameworks. It's hosted on GitHub Pages.
 
-## ✨ Highlights
+## What's on it
 
-- 💻 **Working terminal.** Type `help`, `skills`, `projects` or `certs` to explore.
-- 🌗 **Light and dark mode** that remembers your choice.
-- 🧩 **Project diagrams** showing how each system is put together.
-- 📱 **Responsive** on phones, tablets and desktops, and it respects reduced-motion settings.
-- ⚡ **One file, no frameworks.** Plain HTML, CSS and JavaScript, so it loads fast.
+- A small terminal you can type in. Try `help`, `skills`, `projects` or `certs`.
+- Light and dark mode. It remembers the one you picked.
+- Simple diagrams that show how each of my projects fits together.
+- It works on phones, tablets and laptops.
 
-## 👤 Author
+## Running it yourself
 
-**James Theuri** · [Portfolio](https://jamestheuri.github.io) · [LinkedIn](https://www.linkedin.com/in/jamestheuri/)
+There's nothing to install. Download the repo and open `index.html` in your browser.
+
+James Theuri · [LinkedIn](https://www.linkedin.com/in/jamestheuri/)

@@ -81,7 +81,6 @@ header.nav{position:sticky;top:0;z-index:50;background:rgba(15,61,46,.88);backdr
 .links{display:flex;align-items:center;gap:4px}
 .links a{color:#CFE7DB;text-decoration:none;font-size:15px;padding:10px 12px;border-radius:8px;position:relative}
 .links a.active,.links a:hover{color:#fff}
-.links a.active::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:2px;background:#3DD39B;border-radius:2px}
 .icon-btn{width:44px;height:44px;border-radius:10px;border:1px solid rgba(207,231,219,.25);background:transparent;color:#EAF5EF;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
 .icon-btn:hover{background:rgba(255,255,255,.08)}
 .menu-btn{display:none}
@@ -90,7 +89,6 @@ header.nav{position:sticky;top:0;z-index:50;background:rgba(15,61,46,.88);backdr
   .links{position:absolute;top:68px;left:0;right:0;flex-direction:column;align-items:stretch;background:#0F3D2E;padding:8px 16px 16px;gap:0;display:none;border-bottom:1px solid rgba(61,211,155,.2)}
   .links.open{display:flex}
   .links a{padding:14px 8px}
-  .links a.active::after{display:none}
 }
 
 .hero{background:var(--hero);color:var(--hero-text);padding:72px 0 96px;position:relative;overflow:hidden}
@@ -302,7 +300,6 @@ h1,h2,h3,.contact h2{font-family:'Newsreader',Georgia,serif;font-weight:500;lett
 [data-theme="dark"] header.nav{background:rgba(11,11,11,.9);border-bottom:1px solid #1A1A1A}
 [data-theme="dark"] .links a{color:#BDBDBD}
 [data-theme="dark"] .links a.active,[data-theme="dark"] .links a:hover{color:#fff}
-[data-theme="dark"] .links a.active::after{background:#fff;height:1px}
 [data-theme="dark"] .icon-btn{border-color:#2A2A2A;background:#141414;color:#EDEDED}
 [data-theme="dark"] .logo b{background:#141414;color:#fff;border:1px solid #2A2A2A}
 [data-theme="dark"] .logo .lt span{color:var(--accent)}
@@ -413,6 +410,26 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-r
 [data-theme="dark"] .arrow{color:#9A9A9A}
 [data-theme="dark"] .term-body{color:#E6E6E6}
 [data-theme="dark"] .term-body .m,[data-theme="dark"] .term-bar span{color:#BDBDBD}
+/* Active menu item: bold text with a soft grey highlighter bar under it */
+.links{isolation:isolate}
+@media (min-width:861px){.links{position:relative}}
+.links a span{display:inline-flex;flex-direction:column;align-items:center}
+.links a span::after{content:attr(data-t);font-weight:600;height:0;visibility:hidden;overflow:hidden;pointer-events:none}
+.links a.active{font-weight:600;color:#fff}
+.links .hl{position:absolute;left:0;top:0;width:0;height:9px;border-radius:999px;background:rgba(255,255,255,.26);filter:blur(.6px);z-index:-1;opacity:0;pointer-events:none;transition:transform .45s cubic-bezier(.22,1,.36,1),width .45s cubic-bezier(.22,1,.36,1),opacity .25s ease}
+.links .hl.on{opacity:1}
+.links .hl.snap{transition:none}
+[data-theme="dark"] .links .hl{background:rgba(255,255,255,.3)}
+@media (prefers-reduced-motion:reduce){.links .hl{transition:opacity .2s ease}}
+/* Phones: tighter section spacing, no stray band between sections */
+@media (max-width:760px){
+  section{padding:52px 0 12px}
+  section.alt{padding-bottom:44px}
+  .section-title{margin-bottom:22px}
+  .about{gap:0}
+  [data-theme="dark"] .alt{background:var(--bg)}
+  footer{margin-top:28px;padding:28px 24px 40px}
+}
 </style>
 </head>
 <body data-author="James Wachira Theuri">
@@ -424,11 +441,12 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-r
     <a class="logo" href="#top"><b>JT</b><span class="lt">james<span>.</span>theuri</span></a>
     <div style="display:flex;align-items:center;gap:8px">
       <nav class="links" id="links" aria-label="Main">
-        <a href="#about">About</a>
-        <a href="#experience">Experience</a>
-        <a href="#certifications">Certifications</a>
-        <a href="#work">Work</a>
-        <a href="#contact">Contact</a>
+        <a href="#about"><span data-t="About">About</span></a>
+        <a href="#experience"><span data-t="Experience">Experience</span></a>
+        <a href="#certifications"><span data-t="Certifications">Certifications</span></a>
+        <a href="#work"><span data-t="Work">Work</span></a>
+        <a href="#contact"><span data-t="Contact">Contact</span></a>
+        <i class="hl" id="hl" aria-hidden="true"></i>
       </nav>
       <button class="icon-btn" id="theme" aria-label="Switch to dark mode" title="Toggle theme">
         <svg id="theme-ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
@@ -671,7 +689,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-r
     var open = links.classList.toggle('open');
     menu.setAttribute('aria-expanded', open); menu.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
   });
-  links.addEventListener('click', function(e){ if (e.target.tagName === 'A'){ links.classList.remove('open'); menu.setAttribute('aria-expanded','false'); } });
+  links.addEventListener('click', function(e){ if (e.target.closest('a')){ links.classList.remove('open'); menu.setAttribute('aria-expanded','false'); } });
 
     var words = ['web systems','REST APIs','Django apps','reliable deployments','secure networks','tools people rely on'];
   var el = document.getElementById('typed');
@@ -725,8 +743,31 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-r
     topBtn.classList.toggle('show', h.scrollTop > 600);
     var cur = -1;
     sections.forEach(function(s, i){ if (s && s.getBoundingClientRect().top < 140) cur = i; });
-    navLinks.forEach(function(a, i){ a.classList.toggle('active', i === cur); });
+    if (Date.now() < lockUntil) return;
+    setActive(cur);
   }
+  var hl = document.getElementById('hl'), navEl = document.getElementById('links'), active = -1, lockUntil = 0;
+  function placeHl(snap){
+    var a = navLinks[active];
+    if (!a || !a.offsetParent){ hl.classList.remove('on'); return; }
+    var t = a.querySelector('span').getBoundingClientRect(), n = navEl.getBoundingClientRect();
+    if (snap) hl.classList.add('snap');
+    hl.style.width = (t.width + 8) + 'px';
+    hl.style.transform = 'translate(' + (t.left - n.left - 3) + 'px,' + (t.bottom - n.top - 7) + 'px)';
+    if (snap){ hl.getBoundingClientRect(); hl.classList.remove('snap'); }
+    hl.classList.add('on');
+  }
+  function setActive(i){
+    if (i === active) return;
+    var first = !hl.classList.contains('on');
+    active = i;
+    navLinks.forEach(function(a, j){ a.classList.toggle('active', j === i); if (j === i) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current'); });
+    placeHl(first);
+  }
+  navLinks.forEach(function(a, i){ a.addEventListener('click', function(){ lockUntil = Date.now() + 1000; setActive(i); }); });
+  window.addEventListener('resize', function(){ placeHl(true); });
+  document.getElementById('menu').addEventListener('click', function(){ requestAnimationFrame(function(){ placeHl(true); }); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ placeHl(true); });
   window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
   topBtn.addEventListener('click', function(){ window.scrollTo({top:0, behavior: reduce ? 'auto' : 'smooth'}); });
 

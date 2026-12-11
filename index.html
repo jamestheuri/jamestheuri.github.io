@@ -396,6 +396,23 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-r
 @media (max-width:935px){.term-body{height:auto;min-height:0;max-height:320px}}
 .status i{flex:none}
 @media (max-width:520px){.status{border-radius:18px;align-items:flex-start;line-height:1.45}.status i{margin-top:5px}}
+
+/* Dec 11: dark mode, one green and brighter secondary text */
+[data-theme="dark"]{--muted:#BDBDBD;--hero-text:#CFCFCF}
+[data-theme="dark"] .cc-code,[data-theme="dark"] .hero h1 .nest em,[data-theme="dark"] .term-body .p{color:var(--accent)}
+[data-theme="dark"] .typed{color:var(--accent);border-right-color:var(--accent)}
+[data-theme="dark"] .status i{background:var(--accent)}
+[data-theme="dark"] .term-in input{caret-color:var(--accent)}
+[data-theme="dark"] .proj-ic svg{stroke:var(--accent)}
+[data-theme="dark"] .cc-canvas .ink{background-image:linear-gradient(100deg,#3FCF63 0%,#9BE38A 35%,#F2C14E 65%,#FF8A65 100%)}
+[data-theme="dark"] .cc-canvas::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M3 13 C40 6 80 15 120 9 S180 7 197 11' stroke='%233FCF63' stroke-width='5' fill='none' stroke-linecap='round' opacity='.85'/%3E%3Cpath d='M10 16 C60 11 110 17 190 13' stroke='%23F2C14E' stroke-width='2.5' fill='none' stroke-linecap='round' opacity='.7'/%3E%3C/svg%3E")}
+[data-theme="dark"] .hero h1 .nest{color:#CFCFCF}
+[data-theme="dark"] .tab{color:#D4D4D4;border-color:#333}
+[data-theme="dark"] .kicker,[data-theme="dark"] .eyebrow{color:#ADADAD}
+[data-theme="dark"] .mb-bar span,[data-theme="dark"] .mb-head,[data-theme="dark"] .mb-search,[data-theme="dark"] .ph-head small{color:#ADADAD}
+[data-theme="dark"] .arrow{color:#9A9A9A}
+[data-theme="dark"] .term-body{color:#E6E6E6}
+[data-theme="dark"] .term-body .m,[data-theme="dark"] .term-bar span{color:#BDBDBD}
 </style>
 </head>
 <body data-author="James Wachira Theuri">
